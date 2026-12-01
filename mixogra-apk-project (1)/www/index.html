@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Mix Ogra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f5f5f7;--sf:#fff;--ink:#1d1d1f;--mut:#6e6e73;--sep:#e5e5ea;--fill:#f0f0f5;--blue:#0071e3;--gain:#248a3d;--loss:#d70015;--ev:#b25000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#000;--sf:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--sep:#38383a;--fill:#2c2c2e;--blue:#0a84ff;--gain:#30d158;--loss:#ff453a;--ev:#ff9f0a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#000;--sf:#1c1c1e;--ink:#f5f5f7;--mut:#98989d;--sep:#38383a;--fill:#2c2c2e;--blue:#0a84ff;--gain:#30d158;--loss:#ff453a;--ev:#ff9f0a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.47 "IBM Plex Sans Arabic",-apple-system,"SF Arabic",system-ui,Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+.app{width:100%;max-width:430px;margin:0 auto;padding:14px 20px 40px;overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+i{font-style:normal}
+.top{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.icon{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none;box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.icon img{width:100%;height:100%;object-fit:cover;display:block}
+.top h1{margin:0;font-size:32px;line-height:1.1;font-weight:700;letter-spacing:-.02em;direction:ltr}
+.top p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.hero{--c:var(--mut);position:relative;overflow:hidden;background:var(--sf);border-radius:28px;padding:20px;display:flex;align-items:center;gap:18px}
+.hero[data-s=gain]{--c:var(--gain)}.hero[data-s=loss]{--c:var(--loss)}.hero[data-s=even]{--c:var(--ev)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--c);opacity:.1;transition:background-color .6s}
+.hero>*{position:relative}
+.hero.bump{animation:bump .55s cubic-bezier(.3,1.5,.5,1)}
+.ring{width:112px;height:112px;flex:none}
+.tk{fill:none;stroke:var(--fill);stroke-width:11}
+.v{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .5s,opacity .3s;opacity:0}
+.v.o{stroke:var(--c)}.v.i{stroke:var(--blue)}
+.res{min-width:0}
+.chip{font-weight:600;font-size:15px;color:var(--c);transition:color .4s}
+.big{font-size:clamp(36px,11vw,46px);line-height:1.15;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.big small{font-size:17px;font-weight:500;color:var(--mut);margin-inline-start:6px;letter-spacing:0}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:26px 0 8px;padding:0 6px;color:var(--mut);font-size:14px;font-weight:500}
+.sh button{background:none;color:var(--blue);font-size:15px;font-weight:500;padding:4px}
+.grp{background:var(--sf);border-radius:20px;overflow:hidden;list-style:none;margin:0;padding:0}
+.r{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px}
+.r+.r::before,.grp li+li::before{content:"";position:absolute;top:0;inset-inline:16px 0;height:1px;background:var(--sep)}
+.r>span:first-child{flex:1}
+.r input{width:118px;border:0;background:none;outline:0;padding:0;text-align:left;direction:ltr;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.r input::placeholder{color:var(--mut);opacity:.4}
+.u{color:var(--mut);font-size:15px;min-width:36px}
+.stp{display:flex;align-items:center;direction:ltr;gap:2px}
+.stp button{width:40px;height:40px;border-radius:50%;background:var(--fill);color:var(--blue);font-size:24px;line-height:1;transition:transform .15s}
+.stp button:active{transform:scale(.88)}
+.stp input{width:56px;text-align:center}
+.r b{font-weight:600;font-variant-numeric:tabular-nums}
+.r b small{color:var(--mut);font-weight:400;font-size:14px;margin-inline-start:4px}
+.pill{border-radius:99px;padding:1px 14px;font-size:15px;font-weight:600;background:color-mix(in srgb,currentColor 14%,transparent);transition:color .3s}
+.pill.ok{color:var(--gain)}.pill.bad{color:var(--loss)}.pill.wait{color:var(--mut)}
+.note{margin:12px 2px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--blue) 10%,transparent);font-size:15px}
+.btn{width:100%;height:50px;border-radius:14px;font-weight:600;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98);opacity:.85}
+.pri{background:var(--blue);color:#fff;margin-top:16px}
+.pri[disabled]{opacity:.35}
+.sec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sec .btn{height:44px;background:var(--fill);color:var(--blue);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+.stats div{padding:12px 6px;text-align:center;position:relative}
+.stats div+div::before{content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:0;width:1px;background:var(--sep)}
+.stats small{display:block;color:var(--mut);font-size:12px}
+.stats b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.grp li{position:relative}
+.h{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:60px;padding:8px 16px;background:none;text-align:start}
+.h small{display:block;color:var(--mut);font-size:13px}
+.tag{font-weight:600;white-space:nowrap}
+.tag.gain{color:var(--gain)}.tag.loss{color:var(--loss)}.tag.even{color:var(--ev)}
+.empty{margin:4px 6px;color:var(--mut);font-size:15px}
+.foot{margin:28px 8px 0;text-align:center;color:var(--mut);font-size:12px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);background:rgba(40,40,44,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border-radius:99px;padding:10px 20px;font-size:15px;opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rise{animation:up .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@keyframes bump{40%{transform:scale(1.03)}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="top rise"><div class="icon"><img src="logo.jpg" alt="Mix Ogra" width="56" height="56"></div><div><h1>Mix Ogra</h1><p>احسب التحصيل واعرف الفرق في لحظة.</p></div></div>
+
+  <section class="hero rise" id="hero" data-s="wait" style="--i:1">
+    <svg class="ring" viewBox="0 0 112 112" aria-hidden="true">
+      <circle class="tk" cx="56" cy="56" r="48"/><circle class="tk" cx="56" cy="56" r="34"/>
+      <circle id="rO" class="v o" cx="56" cy="56" r="48" transform="rotate(-90 56 56)" stroke-dasharray="301.59" stroke-dashoffset="301.59"/>
+      <circle id="rI" class="v i" cx="56" cy="56" r="34" transform="rotate(-90 56 56)" stroke-dasharray="213.63" stroke-dashoffset="213.63"/>
+    </svg>
+    <div class="res" aria-live="polite"><div class="chip" id="resL">في انتظار البيانات</div><div class="big"><span id="resV">—</span><small id="resU"></small></div></div>
+  </section>
+
+  <div class="rise" style="--i:2">
+    <div class="sh"><span>بيانات الرحلة</span></div>
+    <div class="grp">
+      <label class="r"><span>سعر الفرد</span><input id="price" inputmode="decimal" placeholder="0.00" autocomplete="off"><i class="u">جنيه</i></label>
+      <div class="r"><span>عدد الركاب</span><div class="stp"><button type="button" data-d="-1" aria-label="أنقص راكب">−</button><input id="pax" inputmode="numeric" placeholder="0" autocomplete="off" aria-label="عدد الركاب"><button type="button" data-d="1" aria-label="أضف راكب">+</button></div></div>
+      <label class="r"><span>المبلغ المحصّل</span><input id="paid" inputmode="decimal" placeholder="0.00" autocomplete="off"><i class="u">جنيه</i></label>
+    </div>
+    <button class="btn pri" id="save" disabled>احفظ الرحلة</button>
+    <div class="sec"><button class="btn" id="demo">جرّب مثال</button><button class="btn" id="copy">انسخ الكشف</button><button class="btn" id="clear">من جديد</button></div>
+  </div>
+
+  <div class="rise" style="--i:3">
+    <div class="sh"><span>كشف الحساب</span></div>
+    <div class="grp">
+      <div class="r"><span>المستحق تحصيله</span><b><i id="vD">—</i><small>جنيه</small></b></div>
+      <div class="r"><span>ركاب لم يسددوا</span><b><i id="vU">—</i><small>راكب</small></b></div>
+      <div class="r"><span>مبالغ غير محصّلة</span><b><i id="vM">—</i><small>جنيه</small></b></div>
+      <div class="r"><span>حالة التطابق</span><span class="pill wait" id="mst">—</span></div>
+    </div>
+    <p class="note" id="note" hidden></p>
+  </div>
+
+  <div class="rise" style="--i:4">
+    <div class="sh"><span>سجل الرحلات</span><button id="wipe">مسح السجل</button></div>
+    <div class="grp stats" id="stats"></div>
+    <ul class="grp" id="list"></ul>
+    <p class="empty" id="none">لسه مفيش رحلات. احسب رحلة واضغط «احفظ الرحلة».</p>
+  </div>
+  <p class="foot">Mix Ogra · نسخة الويب. المحرك منفصل عن الواجهة، فجاهز لتطبيقات Android وiOS.</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const price=$('price'),pax=$('pax'),paid=$('paid'),hero=$('hero');
+const r2=x=>Math.round(x*100)/100;
+const f=n=>Number.isInteger(n)?n.toLocaleString('en-US'):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const norm=s=>{s=s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[^0-9.]/g,'');const p=s.split('.');return p.length>1?p[0]+'.'+p.slice(1).join('').slice(0,2):s};
+function tween(el,to,fmt=f){const from=el._v||0;el._v=to;if(reduce||from===to){el.textContent=fmt(to);return}
+ const rnd=Number.isInteger(from)&&Number.isInteger(to)?Math.round:r2,t0=performance.now();
+ (function s(t){const k=Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);el.textContent=fmt(k<1?rnd(from+(to-from)*e):to);if(k<1)requestAnimationFrame(s)})(t0)}
+const dash=el=>{el.textContent='—';el._v=0};
+const L={gain:'زيادة',loss:'عجز',even:'مطابق',wait:'في انتظار البيانات'};
+const C1=301.59,C2=213.63;
+let last='';
+function calc(){const p=parseFloat(price.value),n=pax.value===''?NaN:parseInt(pax.value,10),c=parseFloat(paid.value);
+ const hp=!isNaN(p),hn=!isNaN(n),hc=!isNaN(c),P=Math.round(p*100),C=Math.round(c*100),due=hp&&hn?P*n/100:NaN;
+ let s='wait',d=0,un=0,miss=0,m='',ok=null;
+ if(!isNaN(due)&&hc){const X=C-P*n;d=X/100;s=d>0?'gain':d<0?'loss':'even';ok=X===0;
+  if(X<0){miss=-X/100;un=P>0?Math.min(n,Math.ceil(-X/P)):0}
+  if(X!==0&&P>0){const k=Math.abs(X)/P,w=Number.isInteger(k)?k:0;
+   m=X<0?(w?'العجز يساوي '+w+' راكب بالظبط، غالبًا ما دفعوش.':'العجز مش من مضاعفات سعر الفرد، راجع الفكة أو الخصومات.'):(w?'الزيادة تساوي '+w+' راكب بالظبط، غالبًا في ركاب ما اتعدّوش.':'الزيادة مش من مضاعفات سعر الفرد، غالبًا بقشيش أو فكة أو غلط في العدّ.')}}
+ return{p,n,c,hp,hn,hc,due,s,d,un,miss,m,ok}}
+function ring(el,full,frac){el.style.strokeDashoffset=full*(1-frac);el.style.opacity=frac>0?1:0}
+function update(){const x=calc(),w=x.s==='wait';
+ !isNaN(x.due)?tween($('vD'),x.due):dash($('vD'));
+ const c=x.hc?x.c:0,due=isNaN(x.due)?0:x.due,m=Math.max(due,c);
+ ring($('rO'),C1,m?c/m:0);ring($('rI'),C2,m?due/m:0);
+ hero.dataset.s=x.s;$('resL').textContent=L[x.s];
+ if(w){dash($('resV'));$('resU').textContent=''}else{tween($('resV'),Math.abs(x.d));$('resU').textContent=x.s==='even'?'':'جنيه'}
+ const key=x.s+x.d;if(!w&&key!==last&&!reduce){hero.classList.remove('bump');void hero.offsetWidth;hero.classList.add('bump')}last=w?'':key;
+ const mst=$('mst');mst.className='pill '+(w?'wait':x.ok?'ok':'bad');mst.textContent=w?'—':x.ok?'متطابق':'غير متطابق';
+ if(w){dash($('vU'));dash($('vM'))}else{tween($('vU'),x.un);tween($('vM'),x.miss)}
+ const nt=$('note');nt.hidden=!x.m;nt.textContent=x.m;
+ $('save').disabled=w}
+[price,paid].forEach(el=>el.addEventListener('input',()=>{const v=norm(el.value);if(v!==el.value)el.value=v;update()}));
+pax.addEventListener('input',()=>{const v=norm(pax.value).replace('.','').slice(0,3);if(v!==pax.value)pax.value=v;update()});
+document.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{pax.value=Math.max(0,(parseInt(pax.value,10)||0)+ +b.dataset.d);update()});
+function setVals(p,n,c){price.value=p;pax.value=n;paid.value=c;update()}
+$('demo').onclick=()=>setVals('5.50','12','200');
+$('clear').onclick=()=>{setVals('','','');price.focus()};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+function summary(){const x=calc();if(x.s==='wait')return'';
+ return['Mix Ogra | كشف تحصيل الرحلة','سعر الفرد: '+x.p.toFixed(2)+' جنيه','عدد الركاب: '+x.n,'المستحق تحصيله: '+f(x.due)+' جنيه','المبلغ المحصّل: '+f(x.c)+' جنيه','النتيجة: '+(x.s==='even'?'مطابق':L[x.s]+' '+f(Math.abs(x.d))+' جنيه')].concat(x.s==='loss'?['ركاب لم يسددوا: '+x.un,'مبالغ غير محصّلة: '+f(x.miss)+' جنيه']:[]).join('\n')}
+$('copy').onclick=async()=>{const t=summary();if(!t){toast('كمّل البيانات الأول');return}
+ try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+ toast('تم نسخ الكشف')};
+const KEY='mixogra-log';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
+const store=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+let log=load();
+function render(){const ul=$('list');ul.innerHTML='';
+ const D=log.reduce((a,h)=>a+Math.round(h.p*100)*h.n,0),C=log.reduce((a,h)=>a+Math.round(h.c*100),0),N=(C-D)/100;
+ const st=$('stats');st.style.display=log.length?'':'none';ul.style.display=log.length?'':'none';
+ st.innerHTML='<div><small>المستحق</small><b>'+f(D/100)+'</b></div><div><small>المحصّل</small><b>'+f(C/100)+'</b></div><div><small>الصافي</small><b style="color:var('+(N>0?'--gain':N<0?'--loss':'--ev')+')">'+(N>0?'+':'')+f(N)+'</b></div>';
+ $('none').style.display=log.length?'none':'';$('wipe').style.display=log.length?'':'none';
+ log.forEach(h=>{const li=document.createElement('li'),b=document.createElement('button');b.className='h';
+  const txt=h.s==='even'?'مطابق':L[h.s]+' '+f(Math.abs(h.d));
+  b.innerHTML='<span>'+h.n+' راكب × '+h.p.toFixed(2)+'<small>حُصّل '+f(h.c)+' · '+h.t+'</small></span><span class="tag '+h.s+'">'+txt+'</span>';
+  b.onclick=()=>{setVals(String(h.p),h.n,String(h.c));window.scrollTo({top:0,behavior:'smooth'})};
+  li.appendChild(b);ul.appendChild(li)})}
+$('save').onclick=()=>{const x=calc();if(x.s==='wait')return;
+ log.unshift({p:x.p,n:x.n,c:x.c,d:x.d,s:x.s,t:new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'})});
+ log=log.slice(0,20);store(log);render();toast('اتحفظت الرحلة')};
+$('wipe').onclick=()=>{log=[];store(log);render();toast('اتمسح السجل')};
+render();update();
+</script>
+</body>
+</html>
